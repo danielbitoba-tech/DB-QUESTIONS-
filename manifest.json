@@ -1,1 +1,12 @@
-
+{
+  "name": "DB Past Questions",
+  "short_name": "DB Questions",
+  "description": "BECE and WASSCE Past Questions Practice",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0b3d91",
+  "icons": []
+}
