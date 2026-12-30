@@ -1,1 +1,55 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DB Past Questions</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3d91">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#eef4ff;color:#10233f}
+header{background:#0b3d91;color:#fff;padding:22px;text-align:center}
+.wrap{max-width:760px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #0002}
+button{width:100%;padding:15px;margin:8px 0;border:0;border-radius:12px;background:#0b3d91;color:#fff;font-size:17px;font-weight:bold}
+.opt{background:#fff;color:#10233f;border:2px solid #0b3d91;text-align:left}
+.good{background:#16803c!important;color:#fff!important}.bad{background:#c62828!important;color:#fff!important}
+.small{color:#555}.row{display:flex;justify-content:space-between;font-weight:bold}
+</style>
+</head>
+<body>
+<header><h1>DB Past Questions</h1><p>BECE & WASSCE Standard Practice</p></header>
+<div class="wrap" id="app"></div>
+<script>
+const Q={
+BECE:{
+Maths:[["3/4 + 1/2 = ?","1","5/4","3/2","2",1],["If x + 7 = 15, x = ?","6","7","8","9",2],["Which is a prime number?","21","29","33","39",1],["Area of rectangle 8cm by 5cm?","30cm²","35cm²","40cm²","45cm²",2],["15% of 200 = ?","20","25","30","35",2],["Next: 2, 5, 8, 11, ?","12","13","14","15",2],["√144 = ?","11","12","14","16",1],["Angles on a straight line sum to?","90°","120°","180°","360°",2],["-3 + 9 = ?","-6","6","12","-12",1],["Simplify 12:18","2:3","3:2","4:5","6:9",0]],
+English:[["Synonym of rapid?","Slow","Fast","Weak","Late",1],["Antonym of scarce?","Rare","Abundant","Small","Empty",1],["Plural of child?","Childs","Childes","Children","Childrens",2],["She ___ to school daily.","go","goes","going","gone",1],["Past tense of go?","Goed","Went","Gone to","Going",1],["Choose correct sentence.","Me is happy","I am happy","I is happy","Me am happy",1],["He is good ___ Maths.","in","on","at","for",2],["___ is my book.","This","These","Those books","They",0],["Antonym of ancient?","Old","Modern","Past","Early",1],["Correct spelling?","Necesary","Neccessary","Necessary","Necessery",2]],
+Science:[["Chemical formula for water?","CO2","H2O","O2","NaCl",1],["Plants make food by?","Respiration","Photosynthesis","Digestion","Evaporation",1],["Unit of force?","Joule","Watt","Newton","Volt",2],["Water boils at?","80°C","90°C","100°C","120°C",2],["Red planet?","Venus","Mars","Jupiter","Saturn",1],["Gas absorbed by plants?","Oxygen","Nitrogen","Carbon dioxide","Hydrogen",2],["Organ that pumps blood?","Liver","Heart","Lung","Kidney",1],["A solid has?","No shape","Definite shape and volume","Only volume","No volume",1],["Magnet attracts?","Wood","Plastic","Iron","Paper",2],["Producer in food chain?","Goat","Plant","Lion","Man",1]],
+Social:[["Capital of Ghana?","Kumasi","Accra","Tamale","Ho",1],["First President of Ghana?","Busia","Nkrumah","Rawlings","Akufo-Addo",1],["Ghana independence year?","1950","1957","1960","1966",1],["Currency of Ghana?","Naira","Cedi","Dollar","Franc",1],["Largest region in Ghana?","Ashanti","Savannah","Volta","Western",1],["Longest river in Ghana?","Pra","Ankobra","Volta","Tano",2],["ECOWAS headquarters?","Accra","Lagos","Abuja","Abidjan",2],["Supreme law of Ghana?","Bible","Constitution","Custom","Decree",1],["Capital of Ashanti Region?","Sunyani","Kumasi","Techiman","Obuasi",1],["Head of a district assembly?","MP","DCE","Chief","Judge",1]]
+},
+WASSCE:{
+Maths:[["Derivative of x²?","x","2x","x²","2",1],["log₁₀100 = ?","1","2","10","100",1],["sin 30° = ?","1","√3/2","1/2","0",2],["Roots of x²-5x+6=0?","1 and 6","2 and 3","-2 and -3","5 and 6",1],["Next AP: 3,7,11,?","13","14","15","16",2],["Probability of head in coin toss?","0","1/2","1","1/4",1],["Determinant of [[2,1],[1,2]]?","1","2","3","4",2],["Gradient of y=3x+2?","2","3","5","x",1],["∫2x dx = ?","2","x²+c","2x²+c","x+c",1],["Binary 1010 in decimal?","8","9","10","12",2]],
+English:[["Synonym of candid?","Frank","Shy","Rude","Secret",0],["Passive: She wrote it.","It wrote her","It was written by her","It is write","She was written",1],["If I ___ rich, I would travel.","am","was","were","be",2],["Break the ice means?","Destroy","Start conversation","Be cold","Fight",1],["Neither boy ___ present.","are","were","was","have",2],["He said, I am tired. Reported?","He said he is tired","He said he was tired","He says tired","He said I tired",1],["Antonym of opaque?","Dark","Transparent","Thick","Solid",1],["Time is money is?","Simile","Metaphor","Irony","Hyperbole",1],["Choose correct punctuation.","Accra Ghana","Accra, Ghana","Accra; Ghana.","Accra: Ghana?",1],["Mitigate means?","Increase","Reduce","Ignore","Create",1]],
+Science:[["pH of an acid is?","Above 7","Equal 7","Below 7","14",2],["DNA carries?","Energy","Genetic information","Oxygen","Food",1],["Newton second law?","F=ma","V=IR","E=mc","P=mv only",0],["Atomic number equals number of?","Neutrons","Protons","Electrons only","Atoms",1],["Ohm law?","V=IR","F=ma","P=VI only","Q=mc",0],["Powerhouse of cell?","Nucleus","Ribosome","Mitochondrion","Vacuole",2],["Unit of velocity?","m","m/s","m/s²","kg",1],["Acid + base gives?","Salt and water","Gas only","Metal","Oxygen",0],["Photosynthesis product?","Protein","Glucose","Fat","Salt",1],["Symbol for iron?","Ir","In","Fe","I",2]],
+Social:[["Law of demand: price rises, demand?","Rises","Falls","Same","Doubles",1],["Inflation means?","Prices fall","General prices rise","Money increases","No trade",1],["UN headquarters?","London","Paris","New York","Geneva",2],["Separation of powers prevents?","Democracy","Dictatorship","Elections","Tax",1],["Opportunity cost is?","Money paid","Next best alternative forgone","Profit","Loss only",1],["GDP measures?","Population","Total output of country","Imports only","Tax only",1],["Democracy means rule by?","King","Army","People","Chiefs",2],["Equator latitude?","90°","45°","0°","180°",2],["Map scale shows?","Colour","Distance relationship","Height only","Population",1],["Urbanisation is growth of?","Farms","Towns and cities","Forests","Villages only",1]]
+}};
+let level,subject,qs,i,score,time,timer,locked;
+const app=document.getElementById("app");
+function shuffle(a){return a.sort(()=>Math.random()-.5)}
+function home(){clearInterval(timer);app.innerHTML=`<div class="card"><h2>Select Level</h2><button onclick="pick('BECE')">Start BECE</button><button onclick="pick('WASSCE')">Start WASSCE</button><p class="small">80 standard questions • Shuffle • Timer • Instant marking</p></div>`}
+function pick(l){level=l;app.innerHTML=`<div class="card"><h2>${l} Subjects</h2>`+Object.keys(Q[l]).map(s=>`<button onclick="start('${s}')">${s}</button>`).join("")+`<button onclick="home()">Back</button></div>`}
+function start(s){subject=s;qs=shuffle([...Q[level][s]]);i=0;score=0;time=qs.length*60;timer=setInterval(()=>{time--;let t=document.getElementById("time");if(t)t.textContent=fmt();if(time<=0)finish()},1000);show()}
+function fmt(){return Math.floor(time/60)+":"+String(time%60).padStart(2,"0")}
+function show(){locked=false;let q=qs[i];let opts=shuffle([0,1,2,3].map(n=>({t:q[n+1],ok:n===q[5]})));
+app.innerHTML=`<div class="card"><div class="row"><span>${level} ${subject}</span><span id="time">${fmt()}</span></div><p>Question ${i+1}/${qs.length} • Score ${score}</p><h2>${q[0]}</h2>`+opts.map((o,n)=>`<button class="opt" onclick="ans(this,${o.ok})">${"ABCD"[n]}. ${o.t}</button>`).join("")+`<div id="msg"></div></div>`}
+function ans(btn,ok){if(locked)return;locked=true;if(ok){score++;btn.classList.add("good")}else{btn.classList.add("bad");[...document.querySelectorAll(".opt")].forEach(b=>{if(b.textContent.slice(3)===qs[i][qs[i][5]+1])b.classList.add("good")})}
+document.getElementById("msg").innerHTML=`<p><b>${ok?"Correct ✅":"Wrong ❌"}</b></p><button onclick="next()">${i+1===qs.length?"See Result":"Next Question"}</button>`}
+function next(){i++;i<qs.length?show():finish()}
+function finish(){clearInterval(timer);let p=Math.round(score/qs.length*100);let g=p>=80?"A Excellent":p>=70?"B Very Good":p>=60?"C Good":p>=50?"D Pass":"F Keep Practising";
+app.innerHTML=`<div class="card" style="text-align:center"><h2>Result</h2><h1>${score}/${qs.length}</h1><h2>${p}% • ${g}</h2><button onclick="start('${subject}')">Try Again</button><button onclick="home()">Home</button></div>`}
+home();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
